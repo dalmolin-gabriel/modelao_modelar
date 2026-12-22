@@ -123,7 +123,6 @@ section { padding: 100px 0; }
 .setores-lista h3 { font-size: 19px; font-weight: 700; }
 .setores-lista p { margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: var(--texto-escuro-suave); }
 @media (max-width: 980px) { .setores-grade { grid-template-columns: 1fr; } .setores-intro { position: static; } }
-@media (max-width: 560px) { .setores-lista { grid-template-columns: 1fr; } .setores-lista li { padding: 18px; } }
 
 /* Por que */
 /* Nossa história */
@@ -154,7 +153,6 @@ section { padding: 100px 0; }
 .porque h3 { font-size: 22px; font-weight: 700; }
 .porque p { margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: var(--texto-suave); }
 @media (max-width: 980px) { .porque { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 620px) { .porque { grid-template-columns: 1fr; } .porque li { padding: 28px 24px 24px; } }
 
 /* Contato */
 .contato-cartao { display: flex; flex-wrap: wrap; background: var(--grafite); color: #fff; border-radius: 2px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.18); }
@@ -233,15 +231,63 @@ section { padding: 100px 0; }
 .fechar { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; cursor: pointer; display: grid; place-items: center; }
 .fechar svg { width: 22px; height: 22px; }
 
+/* Celular e tablet: mesma organização do computador, em tamanho compacto */
 @media (max-width: 900px) {
-  .menu { display: none; }
-  .nav-linha { justify-content: space-between; }
+  html { scroll-padding-top: 112px; }
+  .nav-linha { flex-wrap: wrap; justify-content: space-between; gap: 0 16px; min-height: 60px; }
+  .menu { order: 3; flex: 1 0 100%; margin: 0 -20px; padding: 2px 20px 12px; gap: 20px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .menu::-webkit-scrollbar { display: none; }
+  .menu a { flex: none; font-size: 13.5px; }
+  /* Como trabalhamos: os 5 passos em linha, como no computador, deslizando para o lado */
+  .passos { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 0 20px 8px; scrollbar-width: none; }
+  .passos::-webkit-scrollbar { display: none; }
+  .passos::before { left: 20px; right: auto; width: calc(5 * 170px + 4 * 14px - 40px); margin-left: 85px; }
+  .passos li { flex: 0 0 170px; scroll-snap-align: start; }
+  .passos h3 { font-size: 17px; }
+  .passos p { font-size: 14px; }
 }
-@media (max-width: 900px) {
-  .passos { grid-template-columns: 1fr; gap: 22px; }
-  .passos::before { top: 0; bottom: 0; left: 28px; right: auto; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--dourado) 0 10px, transparent 10px 18px); }
-  .passos li { display: flex; gap: 18px; text-align: left; }
-  .passo-n { margin: 0; flex: none; }
+@media (max-width: 640px) {
+  /* Quem somos: logo ao lado do título, como no computador */
+  .qs-grade { display: grid; grid-template-columns: 42% 1fr; gap: 0 22px; align-items: center; }
+  .qs-foto { max-width: none; aspect-ratio: 1; }
+  .qs-logo { padding: 14%; }
+  .qs-texto { display: contents; }
+  .qs-texto .titulo { grid-column: 2; grid-row: 1; margin: 0; font-size: 30px; }
+  .qs-texto p, .qs-texto .link-seta { grid-column: 1 / -1; }
+  .qs-texto p { margin-top: 30px; font-size: 16px; }
+  .qs-texto .link-seta { justify-self: start; margin-top: 16px; }
+  /* Nossa história: os dois números lado a lado */
+  .historia-marcos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .historia-marcos .sobretitulo, .historia-marcos .titulo { grid-column: 1 / -1; }
+  .marco, .marco + .marco { margin-top: 24px; padding-left: 14px; }
+  .marco strong { font-size: 40px; }
+  .marco span { font-size: 13.5px; }
+  .historia-texto p { font-size: 16px; }
+  .historia-destaque { padding: 24px 20px; }
+  /* O que fazemos: dois por linha */
+  .servicos { grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .servicos li { flex-direction: column; gap: 12px; padding: 20px 0; }
+  .serv-ic { width: 42px; height: 42px; }
+  .serv-ic svg { width: 20px; height: 20px; }
+  .servicos h3 { font-size: 17px; line-height: 1.2; }
+  .servicos p { font-size: 13.5px; line-height: 1.5; }
+  .estrutura { grid-template-columns: 1fr; }
+  /* Áreas de atuação e Compromisso: cartões dois por linha */
+  .setores-lista { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .setores-lista li { flex-direction: column; gap: 10px; padding: 16px 14px; }
+  .setor-ic { width: 40px; height: 40px; }
+  .setor-ic svg { width: 20px; height: 20px; }
+  .setores-lista h3 { font-size: 16px; }
+  .setores-lista p { font-size: 13px; }
+  .setores-texto { font-size: 16px; }
+  .setores-destaque { font-size: 19px; }
+  .porque { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .porque li { padding: 22px 16px 18px; }
+  .pq-num { top: 14px; right: 14px; font-size: 30px; }
+  .pq-ic { width: 44px; height: 44px; border-radius: 11px; margin-bottom: 14px; }
+  .pq-ic svg { width: 22px; height: 22px; }
+  .porque h3 { font-size: 17px; line-height: 1.2; }
+  .porque p { font-size: 13.5px; line-height: 1.5; }
 }
 @media (max-width: 640px) {
   section { padding: 68px 0; }
