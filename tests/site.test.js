@@ -100,11 +100,11 @@ test('links do WhatsApp apontam para o número certo, com mensagem codificada', 
   await page.close();
 });
 
-test('galeria mostra os 16 trabalhos com legenda', async () => {
+test('galeria mostra os 19 trabalhos com legenda', async () => {
   const { page } = await open(1366, 800);
-  assert.equal(await page.locator('.galeria figure:not([aria-hidden])').count(), 16);
+  assert.equal(await page.locator('.galeria figure:not([aria-hidden])').count(), 19);
   const legendas = await page.$$eval('.galeria figure:not([aria-hidden]) figcaption', (f) => f.map((x) => x.textContent.trim()));
-  assert.equal(legendas.length, 16);
+  assert.equal(legendas.length, 19);
   for (const l of legendas) assert.ok(l.length > 5, 'legenda vazia');
   await page.close();
 });
@@ -118,7 +118,7 @@ test('carrossel passa sozinho, sem setas, mesmo com o mouse em cima', async () =
   await page.waitForTimeout(1500);
   assert.ok((await x()) < a - 5, 'carrossel parado');
   assert.equal(await page.locator('.car-seta, .car-pontos').count(), 0);
-  assert.equal(await page.locator('.galeria .slide:not([aria-hidden])').count(), 16);
+  assert.equal(await page.locator('.galeria .slide:not([aria-hidden])').count(), 19);
   await page.close();
 });
 
@@ -136,12 +136,14 @@ test('clicar numa foto abre ampliada e Esc fecha', async () => {
 test('fotos mantêm a proporção e não ficam gigantes', async () => {
   for (const [w, h] of [[1366, 800], [390, 844]]) {
     const { page } = await open(w, h);
+    await page.evaluate(() => document.querySelectorAll('.galeria img').forEach((i) => { i.loading = 'eager'; }));
+    await page.waitForFunction(() => [...document.querySelectorAll('.galeria img')].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 15000 });
     const sizes = await page.$$eval('.galeria img', (imgs) => imgs.map((i) => {
       const r = i.getBoundingClientRect();
-      return { w: r.width, h: r.height };
+      return { w: r.width, h: r.height, nat: i.naturalHeight / i.naturalWidth };
     }));
     for (const s of sizes) {
-      assert.ok(Math.abs(s.h / s.w - 0.75) < 0.02, `galeria fora de 4:3 em ${w}px: ${JSON.stringify(s)}`);
+      assert.ok(Math.abs(s.h / s.w - s.nat) < 0.02, `foto distorcida em ${w}px: ${JSON.stringify(s)}`);
       assert.ok(s.h <= 600, `foto alta demais em ${w}px: ${JSON.stringify(s)}`);
     }
     await page.close();
