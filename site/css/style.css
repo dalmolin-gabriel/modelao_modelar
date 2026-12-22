@@ -154,6 +154,7 @@ section { padding: 100px 0; }
 .contato-ic { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 50%; border: 1px solid rgba(243,186,107,.45); color: var(--dourado); }
 .contato-ic svg { width: 18px; height: 18px; }
 .contatos div { display: grid; min-width: 0; }
+.tel-obs { margin-left: 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--dourado); }
 .contatos small { font-size: 12px; font-weight: 700; color: var(--texto-escuro-suave); }
 .contatos a, .contatos span { color: #fff; text-decoration: none; font-weight: 600; overflow-wrap: anywhere; }
 .contatos a:hover { color: var(--dourado); }

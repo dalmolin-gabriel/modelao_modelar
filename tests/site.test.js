@@ -10,6 +10,7 @@ const { chromium } = require('playwright');
 
 const ROOT = path.join(__dirname, '..', 'site');
 const WA = 'https://wa.me/5548996039758';
+const WA_ESCRITORIO = 'https://wa.me/5548936180662';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.xml': 'application/xml', '.txt': 'text/plain' };
 
 let server, browser, base;
@@ -92,7 +93,7 @@ test('links do WhatsApp apontam para o número certo, com mensagem codificada', 
   const hrefs = await page.$$eval('a[href*="wa.me"]', (as) => as.map((a) => a.href));
   assert.ok(hrefs.length >= 3, 'pelo menos 3 links de WhatsApp');
   for (const h of hrefs) {
-    assert.ok(h.startsWith(WA), h);
+    assert.ok(h.startsWith(WA) || h.startsWith(WA_ESCRITORIO), h);
     const t = new URL(h).searchParams.get('text');
     if (t !== null) assert.match(t, /orçamento/i);
   }
@@ -173,7 +174,8 @@ test('sem formulário e sem faixa toda colorida (estilo padrão)', async () => {
 test('contato traz telefone do escritório, e-mails e diferenciais passados pelo cliente', async () => {
   const { page } = await open(1366, 800);
   const contato = await page.textContent('#contato');
-  assert.match(contato, /\(48\) 3618-0662/);
+  assert.match(contato, /\(48\) 93618-0662/);
+  assert.ok(await page.locator('#contato a[href^="https://wa.me/5548936180662"]').count() >= 1);
   assert.match(contato, /modelacaomodelar@hotmail\.com/);
   assert.match(contato, /modelacaomodelar@gmail\.com/);
   const topo = await page.textContent('#por-que');
