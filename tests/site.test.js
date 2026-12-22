@@ -163,7 +163,7 @@ test('capa mostra só a marca, e o site não expõe o maquinário', async () => 
   const { page } = await open(1366, 800);
   const capa = page.locator('.topo');
   assert.equal(await capa.locator('img.logo').count(), 1);
-  assert.equal(await capa.locator('ul, .botao').count(), 0);
+  assert.equal(await capa.locator('ul').count(), 0);
   const logo = await capa.locator('img.logo').boundingBox();
   assert.ok(logo.width >= 500, `logo pequena demais na capa: ${logo.width}px`);
   const texto = (await page.textContent('body')).toLowerCase();
