@@ -102,34 +102,29 @@ test('links do WhatsApp apontam para o número certo, com mensagem codificada', 
 
 test('galeria mostra os 16 trabalhos com legenda', async () => {
   const { page } = await open(1366, 800);
-  assert.equal(await page.locator('.galeria figure').count(), 16);
-  const legendas = await page.$$eval('.galeria figcaption', (f) => f.map((x) => x.textContent.trim()));
+  assert.equal(await page.locator('.galeria figure:not([aria-hidden])').count(), 16);
+  const legendas = await page.$$eval('.galeria figure:not([aria-hidden]) figcaption', (f) => f.map((x) => x.textContent.trim()));
   assert.equal(legendas.length, 16);
   for (const l of legendas) assert.ok(l.length > 5, 'legenda vazia');
   await page.close();
 });
 
-test('carrossel roda sozinho e as setas mudam a foto', async () => {
+test('carrossel passa sozinho, sem setas, mesmo com o mouse em cima', async () => {
   const { page } = await open(1366, 800);
   await page.locator('#trabalhos').scrollIntoViewIfNeeded();
-  await page.mouse.move(5, 5);
-  const pos = () => page.$eval('.galeria', (g) => g.scrollLeft);
-  assert.equal(await pos(), 0);
-  await page.waitForFunction(() => document.querySelector('.galeria').scrollLeft > 50, null, { timeout: 7000 });
-  await page.click('.car-ant');
-  await page.waitForTimeout(900);
-  const depois = await pos();
-  await page.click('.car-prox');
-  await page.waitForTimeout(900);
-  assert.ok((await pos()) > depois, 'seta próxima não avançou');
-  assert.equal(await page.locator('.car-pontos button').count(), 16);
-  assert.equal(await page.locator('.car-pontos button.ativo').count(), 1);
+  await page.hover('.carrossel');
+  const x = () => page.$eval('.galeria', (g) => new DOMMatrix(getComputedStyle(g).transform).m41);
+  const a = await x();
+  await page.waitForTimeout(1500);
+  assert.ok((await x()) < a - 5, 'carrossel parado');
+  assert.equal(await page.locator('.car-seta, .car-pontos').count(), 0);
+  assert.equal(await page.locator('.galeria .slide:not([aria-hidden])').count(), 16);
   await page.close();
 });
 
 test('clicar numa foto abre ampliada e Esc fecha', async () => {
   const { page } = await open();
-  await page.click('.galeria button >> nth=0');
+  await page.click('.galeria button >> nth=0', { force: true });
   await page.waitForSelector('dialog.ampliada[open]');
   const src = await page.getAttribute('dialog.ampliada img', 'src');
   assert.ok(src && src.includes('trabalho-'), src);
