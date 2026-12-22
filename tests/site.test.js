@@ -100,28 +100,18 @@ test('links do WhatsApp apontam para o número certo, com mensagem codificada', 
   await page.close();
 });
 
-test('carrossel anda com as setas e para nas pontas', async () => {
-  const { page } = await open(900, 800);
-  const track = page.locator('[data-carrossel] .trilho');
-  assert.equal(await page.isDisabled('[data-carrossel] .seta-anterior'), true, 'seta da esquerda desativada no início');
-  const before = await track.evaluate((el) => el.scrollLeft);
-  await page.click('[data-carrossel] .seta-proxima');
-  await page.waitForTimeout(700);
-  const after = await track.evaluate((el) => el.scrollLeft);
-  assert.ok(after > before, 'rolou para a direita');
-  for (let i = 0; i < 10 && await page.isEnabled('[data-carrossel] .seta-proxima'); i++) {
-    await page.click('[data-carrossel] .seta-proxima');
-    await page.waitForTimeout(500);
-  }
-  assert.equal(await page.isDisabled('[data-carrossel] .seta-proxima'), true, 'seta da direita desativa no fim');
-  assert.equal(await page.isEnabled('[data-carrossel] .seta-anterior'), true, 'seta da esquerda ativa no fim');
-  assert.equal(await page.locator('[data-carrossel] .trilho img').count(), 4);
+test('galeria mostra os 4 trabalhos com legenda', async () => {
+  const { page } = await open(1366, 800);
+  assert.equal(await page.locator('.galeria figure').count(), 4);
+  const legendas = await page.$$eval('.galeria figcaption', (f) => f.map((x) => x.textContent.trim()));
+  assert.equal(legendas.length, 4);
+  for (const l of legendas) assert.ok(l.length > 5, 'legenda vazia');
   await page.close();
 });
 
 test('clicar numa foto abre ampliada e Esc fecha', async () => {
   const { page } = await open();
-  await page.click('[data-carrossel] .trilho button >> nth=0');
+  await page.click('.galeria button >> nth=0');
   await page.waitForSelector('dialog.ampliada[open]');
   const src = await page.getAttribute('dialog.ampliada img', 'src');
   assert.ok(src && src.includes('peca-'), src);
@@ -133,16 +123,36 @@ test('clicar numa foto abre ampliada e Esc fecha', async () => {
 test('fotos mantêm a proporção e não ficam gigantes', async () => {
   for (const [w, h] of [[1366, 800], [390, 844]]) {
     const { page } = await open(w, h);
-    const sizes = await page.$$eval('.trilho img, .sobre-foto', (imgs) => imgs.map((i) => {
+    const sizes = await page.$$eval('.galeria img', (imgs) => imgs.map((i) => {
       const r = i.getBoundingClientRect();
-      return { cls: i.className, w: r.width, h: r.height };
+      return { w: r.width, h: r.height };
     }));
     for (const s of sizes) {
-      if (s.cls !== 'sobre-foto') assert.ok(Math.abs(s.h / s.w - 0.75) < 0.02, `carrossel fora de 4:3 em ${w}px: ${JSON.stringify(s)}`);
+      assert.ok(Math.abs(s.h / s.w - 0.75) < 0.02, `galeria fora de 4:3 em ${w}px: ${JSON.stringify(s)}`);
       assert.ok(s.h <= 600, `foto alta demais em ${w}px: ${JSON.stringify(s)}`);
     }
     await page.close();
   }
+});
+
+test('menu do topo leva a cada seção', async () => {
+  const { page } = await open(1366, 800);
+  const alvos = await page.$$eval('.menu a[href^="#"]', (as) => as.map((a) => a.getAttribute('href')));
+  assert.ok(alvos.length >= 5, 'menu com pelo menos 5 links');
+  for (const h of alvos) assert.equal(await page.locator(h).count(), 1, `seção ${h} não existe`);
+  await page.close();
+});
+
+test('sem formulário e sem faixa toda colorida (estilo padrão)', async () => {
+  const { page } = await open(1366, 800);
+  assert.equal(await page.locator('form, input, textarea, select').count(), 0, 'não pode ter campo de orçamento');
+  const fundos = await page.$$eval('section, footer, header', (els) => els.map((e) => getComputedStyle(e).backgroundColor));
+  for (const f of fundos) {
+    const [r, g, b] = f.match(/\d+/g).map(Number);
+    const sat = Math.max(r, g, b) - Math.min(r, g, b);
+    assert.ok(sat < 40, `seção com fundo colorido: ${f}`);
+  }
+  await page.close();
 });
 
 test('contato traz telefone do escritório, e-mails e diferenciais passados pelo cliente', async () => {
@@ -151,7 +161,7 @@ test('contato traz telefone do escritório, e-mails e diferenciais passados pelo
   assert.match(contato, /\(48\) 3618-0662/);
   assert.match(contato, /modelacaomodelar@hotmail\.com/);
   assert.match(contato, /modelacaomodelar@gmail\.com/);
-  const topo = await page.textContent('.destaque');
+  const topo = await page.textContent('#por-que');
   assert.match(topo, /dimensional/i);
   assert.match(topo, /estoque/i);
   const ld = JSON.parse(await page.textContent('script[type="application/ld+json"]'));
@@ -159,13 +169,12 @@ test('contato traz telefone do escritório, e-mails e diferenciais passados pelo
   await page.close();
 });
 
-test('capa mostra só a marca, e o site não expõe o maquinário', async () => {
+test('capa mostra a logo em destaque, e o site não expõe o maquinário', async () => {
   const { page } = await open(1366, 800);
   const capa = page.locator('.topo');
   assert.equal(await capa.locator('img.logo').count(), 1);
-  assert.equal(await capa.locator('ul').count(), 0);
   const logo = await capa.locator('img.logo').boundingBox();
-  assert.ok(logo.width >= 500, `logo pequena demais na capa: ${logo.width}px`);
+  assert.ok(logo.width >= 300, `logo pequena demais na capa: ${logo.width}px`);
   const texto = (await page.textContent('body')).toLowerCase();
   for (const m of ['router', 'cnc', 'desengrossadeira', 'plaina', 'tupia', 'serra fita', 'serra circular', 'lixadeira', 'prensa', 'furadeira', 'meia-esquadria']) {
     assert.ok(!texto.includes(m), `site não pode citar a máquina: ${m}`);
@@ -175,7 +184,7 @@ test('capa mostra só a marca, e o site não expõe o maquinário', async () => 
 
 test('"Quem somos" vem logo depois da capa, com texto próprio (não copiado do Instagram)', async () => {
   const { page } = await open(1366, 800);
-  const depois = await page.$eval('header.topo', (h) => h.nextElementSibling.id);
+  const depois = await page.$eval('.topo', (h) => h.nextElementSibling.id);
   assert.equal(depois, 'quem-somos');
   const t = await page.textContent('#quem-somos');
   assert.match(t, /Quem somos/);
