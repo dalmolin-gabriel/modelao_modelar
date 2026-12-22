@@ -151,10 +151,24 @@ test('contato traz telefone do escritório, e-mails e diferenciais passados pelo
   assert.match(contato, /\(48\) 3618-0662/);
   assert.match(contato, /modelacaomodelar@hotmail\.com/);
   assert.match(contato, /modelacaomodelar@gmail\.com/);
-  const topo = await page.textContent('.topo');
+  const topo = await page.textContent('.destaque');
   assert.match(topo, /dimensional/i);
   assert.match(topo, /estoque/i);
   const ld = JSON.parse(await page.textContent('script[type="application/ld+json"]'));
   assert.equal(ld.email, 'modelacaomodelar@hotmail.com');
+  await page.close();
+});
+
+test('capa mostra só a marca, e o site não expõe o maquinário', async () => {
+  const { page } = await open(1366, 800);
+  const capa = page.locator('.topo');
+  assert.equal(await capa.locator('img.logo').count(), 1);
+  assert.equal(await capa.locator('ul, p, .botao').count(), 0);
+  const logo = await capa.locator('img.logo').boundingBox();
+  assert.ok(logo.width >= 500, `logo pequena demais na capa: ${logo.width}px`);
+  const texto = (await page.textContent('body')).toLowerCase();
+  for (const m of ['router', 'cnc', 'desengrossadeira', 'plaina', 'tupia', 'serra fita', 'serra circular', 'lixadeira', 'prensa', 'furadeira', 'meia-esquadria']) {
+    assert.ok(!texto.includes(m), `site não pode citar a máquina: ${m}`);
+  }
   await page.close();
 });
