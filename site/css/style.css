@@ -76,6 +76,8 @@ section { padding: 100px 0; }
 /* Quem somos */
 .qs-grade { display: flex; flex-wrap: wrap; align-items: center; gap: 40px 72px; }
 .qs-foto { flex: 1 1 380px; min-width: 0; width: 100%; max-width: 520px; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 2px; box-shadow: 18px 18px 0 var(--dourado); }
+.qs-logo { display: grid; place-items: center; padding: 12%; background: radial-gradient(70% 60% at 50% 45%, rgba(243,186,107,.14), transparent 70%), linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 28px 28px, var(--grafite); }
+.qs-logo img { width: 100%; height: auto; filter: drop-shadow(0 10px 24px rgba(0,0,0,.45)); }
 .qs-texto { flex: 1 1 420px; min-width: 0; }
 .qs-texto p { margin: 24px 0 0; font-size: 18px; line-height: 1.75; color: #3A3A3A; max-width: 58ch; }
 .link-seta { display: inline-block; margin-top: 26px; font-weight: 700; color: var(--dourado-texto); text-decoration: none; border-bottom: 2px solid var(--dourado); padding-bottom: 2px; }
