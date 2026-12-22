@@ -126,6 +126,20 @@ section { padding: 100px 0; }
 @media (max-width: 560px) { .setores-lista { grid-template-columns: 1fr; } .setores-lista li { padding: 18px; } }
 
 /* Por que */
+/* Nossa história */
+.historia { background: #fff; border-top: 1px solid var(--linha-clara); }
+.historia .sobretitulo { color: var(--dourado-texto); }
+.historia-grade { display: grid; grid-template-columns: minmax(260px, 400px) 1fr; gap: 48px 80px; align-items: start; }
+.marco { margin-top: 28px; padding: 6px 0 6px 22px; border-left: 3px solid var(--dourado); }
+.marco + .marco { margin-top: 22px; }
+.marco strong { display: block; font-family: "Barlow Semi Condensed", Barlow, sans-serif; font-size: clamp(44px, 5vw, 60px); font-weight: 800; line-height: 1; color: var(--grafite); }
+.marco span { display: block; margin-top: 6px; font-size: 16px; color: var(--texto-suave); }
+.historia-texto { padding-top: 8px; }
+.historia-texto p { margin: 0 0 20px; font-size: 18px; line-height: 1.75; color: #3A3A3A; max-width: 62ch; }
+.historia-destaque { margin: 32px 0 0; padding: 28px 32px; background: var(--grafite); color: #fff; border-radius: 6px; font-family: "Barlow Semi Condensed", Barlow, sans-serif; font-size: clamp(19px, 2vw, 23px); font-weight: 600; line-height: 1.45; position: relative; }
+.historia-destaque::before { content: "“"; position: absolute; top: -18px; left: 24px; font-size: 80px; line-height: 1; color: var(--dourado); font-family: Georgia, serif; }
+@media (max-width: 900px) { .historia-grade { grid-template-columns: 1fr; } }
+
 /* Compromisso */
 .compromisso { background: linear-gradient(180deg, var(--claro), var(--cinza)); }
 .compromisso .sobretitulo { color: var(--dourado-texto); }
