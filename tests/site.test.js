@@ -186,3 +186,9 @@ test('"Quem somos" vem logo depois da capa, com texto próprio (não copiado do 
   }
   await page.close();
 });
+
+test('"Quem somos" não mostra tempo de experiência', async () => {
+  const { page } = await open(1366, 800);
+  assert.ok(!/\b10\b|anos de experiência/.test(await page.textContent('#quem-somos')));
+  await page.close();
+});
