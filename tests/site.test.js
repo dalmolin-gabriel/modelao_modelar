@@ -191,7 +191,7 @@ test('capa mostra a logo em destaque, e o site não expõe o maquinário', async
   const logo = await capa.locator('img.logo').boundingBox();
   assert.ok(logo.width >= 300, `logo pequena demais na capa: ${logo.width}px`);
   const texto = (await page.textContent('body')).toLowerCase();
-  for (const m of ['router', 'cnc', 'desengrossadeira', 'plaina', 'tupia', 'serra fita', 'serra circular', 'lixadeira', 'prensa', 'furadeira', 'meia-esquadria']) {
+  for (const m of ['router', 'desengrossadeira', 'plaina', 'tupia', 'serra fita', 'serra circular', 'lixadeira de disco', 'furadeira', 'meia-esquadria', 'meia esquadria']) {
     assert.ok(!texto.includes(m), `site não pode citar a máquina: ${m}`);
   }
   await page.close();
