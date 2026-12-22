@@ -109,6 +109,24 @@ test('galeria mostra os 10 trabalhos com legenda', async () => {
   await page.close();
 });
 
+test('carrossel roda sozinho e as setas mudam a foto', async () => {
+  const { page } = await open(1366, 800);
+  await page.locator('#trabalhos').scrollIntoViewIfNeeded();
+  await page.mouse.move(5, 5);
+  const pos = () => page.$eval('.galeria', (g) => g.scrollLeft);
+  assert.equal(await pos(), 0);
+  await page.waitForFunction(() => document.querySelector('.galeria').scrollLeft > 50, null, { timeout: 7000 });
+  await page.click('.car-ant');
+  await page.waitForTimeout(900);
+  const depois = await pos();
+  await page.click('.car-prox');
+  await page.waitForTimeout(900);
+  assert.ok((await pos()) > depois, 'seta próxima não avançou');
+  assert.equal(await page.locator('.car-pontos button').count(), 10);
+  assert.equal(await page.locator('.car-pontos button.ativo').count(), 1);
+  await page.close();
+});
+
 test('clicar numa foto abre ampliada e Esc fecha', async () => {
   const { page } = await open();
   await page.click('.galeria button >> nth=0');
