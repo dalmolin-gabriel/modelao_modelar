@@ -179,7 +179,8 @@ test('"Quem somos" vem logo depois da capa, com texto próprio (não copiado do 
   assert.equal(depois, 'quem-somos');
   const t = await page.textContent('#quem-somos');
   assert.match(t, /Quem somos/);
-  assert.match(t, /década/);
+  assert.match(t, /nasceu da experiência de quem vive a modelação no dia a dia\. Fabricamos modelos para fundição/);
+  assert.ok(!/década|funcionário|prestando serviço/.test(t), 'tirar a parte da década e do histórico');
   for (const frase of ['padrões elevados', 'ótimos acordos', 'maquinários apropriados', 'surgiu a oportunidade']) {
     assert.ok(!t.includes(frase), `trecho copiado do Instagram: ${frase}`);
   }
