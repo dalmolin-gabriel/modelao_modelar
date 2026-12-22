@@ -144,3 +144,17 @@ test('fotos mantêm a proporção e não ficam gigantes', async () => {
     await page.close();
   }
 });
+
+test('contato traz telefone do escritório, e-mails e diferenciais passados pelo cliente', async () => {
+  const { page } = await open(1366, 800);
+  const contato = await page.textContent('#contato');
+  assert.match(contato, /\(48\) 3618-0662/);
+  assert.match(contato, /modelacaomodelar@hotmail\.com/);
+  assert.match(contato, /modelacaomodelar@gmail\.com/);
+  const topo = await page.textContent('.topo');
+  assert.match(topo, /dimensional/i);
+  assert.match(topo, /estoque/i);
+  const ld = JSON.parse(await page.textContent('script[type="application/ld+json"]'));
+  assert.equal(ld.email, 'modelacaomodelar@hotmail.com');
+  await page.close();
+});

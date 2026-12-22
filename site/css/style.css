@@ -91,6 +91,8 @@ h1, h2, h3 { line-height: 1.1; }
 .contatos a, .contatos span { color: var(--preto); text-decoration: none; display: inline-flex; align-items: center; gap: 14px; }
 .contatos a:hover { text-decoration: underline; }
 .contatos .ic { width: 26px; height: 26px; }
+.contatos span span { display: block; overflow-wrap: anywhere; min-width: 0; }
+.contatos span span a { display: inline; }
 
 /* Rodapé */
 .rodape { background: var(--preto-fundo); color: #CFCFCB; font-size: 14px; }
