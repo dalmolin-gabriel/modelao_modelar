@@ -26,13 +26,40 @@ h1, h2, h3 { line-height: 1.1; }
 
 /* Topo */
 .topo {
-  position: relative; min-height: 100svh; display: grid; place-items: center; padding: 48px 24px;
-  background: #fff;
+  position: relative; overflow: hidden; min-height: 100svh; display: grid; place-items: center; padding: 48px 24px 140px;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 46%, #fff 0%, rgba(255,255,255,.94) 45%, rgba(238,236,230,.90) 100%),
+    url(../img/oficina.webp) center / cover;
 }
+.topo::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(21,21,21,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(21,21,21,.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, transparent 25%, #000 75%);
+}
+.topo::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: clamp(60px, 9vw, 120px);
+  background: var(--preto);
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+}
+.corte { position: absolute; left: 0; right: 0; bottom: -1px; height: calc(clamp(60px, 9vw, 120px) + 10px); background: var(--dourado); clip-path: polygon(0 100%, 100% 0, 100% 100%); }
+.engrenagem { position: absolute; pointer-events: none; }
+.engrenagem-a { width: min(900px, 120vw); height: min(900px, 120vw); top: -28%; right: -18%; color: rgba(21,21,21,.05); }
+.engrenagem-b { width: min(360px, 55vw); height: min(360px, 55vw); bottom: 10%; left: -7%; color: rgba(243,186,107,.20); }
+@media (prefers-reduced-motion: no-preference) {
+  .engrenagem-a { animation: girar 90s linear infinite; }
+  .engrenagem-b { animation: girar 60s linear infinite reverse; }
+}
+@keyframes girar { to { rotate: 360deg; } }
+.marca-bloco { position: relative; z-index: 1; text-align: center; }
 .marca { margin: 0; }
-.topo .logo { width: min(860px, 88vw); height: auto; }
+.topo .logo { width: min(860px, 86vw); height: auto; filter: drop-shadow(0 12px 24px rgba(21,21,21,.12)); }
+.marca-sub { display: inline-flex; align-items: center; gap: 14px; margin: 28px 0 0; font-size: clamp(16px, 2vw, 22px); color: #4a4a4a; }
+.marca-sub::before, .marca-sub::after { content: ""; width: 48px; height: 2px; background: var(--dourado); }
+.marca-sub span { color: var(--dourado-escuro); }
+@media (max-width: 640px) { .marca-sub { gap: 10px; white-space: nowrap; font-size: 15px; } .marca-sub::before, .marca-sub::after { width: 20px; } }
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.descer { position: absolute; left: 50%; bottom: 28px; translate: -50% 0; width: 48px; height: 48px; display: grid; place-items: center; color: var(--preto); }
+.descer { position: absolute; z-index: 1; left: 50%; bottom: clamp(70px, 10vw, 130px); translate: -50% 0; width: 48px; height: 48px; display: grid; place-items: center; color: var(--preto); }
 .descer svg { width: 30px; height: 30px; rotate: 90deg; }
 @media (prefers-reduced-motion: no-preference) { .descer { animation: pulo 2s ease-in-out infinite; } }
 @keyframes pulo { 50% { translate: -50% 8px; } }
