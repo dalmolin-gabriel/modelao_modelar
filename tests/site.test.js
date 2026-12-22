@@ -172,3 +172,16 @@ test('capa mostra só a marca, e o site não expõe o maquinário', async () => 
   }
   await page.close();
 });
+
+test('"Quem somos" vem logo depois da capa, com texto próprio (não copiado do Instagram)', async () => {
+  const { page } = await open(1366, 800);
+  const depois = await page.$eval('header.topo', (h) => h.nextElementSibling.id);
+  assert.equal(depois, 'quem-somos');
+  const t = await page.textContent('#quem-somos');
+  assert.match(t, /Quem somos/);
+  assert.match(t, /década/);
+  for (const frase of ['padrões elevados', 'ótimos acordos', 'maquinários apropriados', 'surgiu a oportunidade']) {
+    assert.ok(!t.includes(frase), `trecho copiado do Instagram: ${frase}`);
+  }
+  await page.close();
+});
