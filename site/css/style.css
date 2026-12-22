@@ -27,12 +27,12 @@ h1, h2, h3 { line-height: 1.1; }
 /* Topo */
 .topo {
   position: relative; min-height: 100svh; display: grid; place-items: center; padding: 48px 24px;
-  background: radial-gradient(ellipse at center, rgba(21,21,21,.55), rgba(8,8,8,.92) 70%), url(../img/oficina.webp) center / cover;
+  background: #fff;
 }
 .marca { margin: 0; }
-.topo .logo { width: min(820px, 86vw); height: auto; filter: drop-shadow(0 8px 30px rgba(0,0,0,.6)); }
+.topo .logo { width: min(860px, 88vw); height: auto; }
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.descer { position: absolute; left: 50%; bottom: 28px; translate: -50% 0; width: 48px; height: 48px; display: grid; place-items: center; color: var(--dourado); }
+.descer { position: absolute; left: 50%; bottom: 28px; translate: -50% 0; width: 48px; height: 48px; display: grid; place-items: center; color: var(--preto); }
 .descer svg { width: 30px; height: 30px; rotate: 90deg; }
 @media (prefers-reduced-motion: no-preference) { .descer { animation: pulo 2s ease-in-out infinite; } }
 @keyframes pulo { 50% { translate: -50% 8px; } }
