@@ -171,6 +171,18 @@ section { padding: 100px 0; }
 .whatsapp-flutuante { position: fixed; right: 20px; bottom: 20px; width: 60px; height: 60px; border-radius: 50%; background: #25D366; color: #fff; display: grid; place-items: center; box-shadow: 0 4px 14px rgba(0,0,0,.3); z-index: 50; transition: transform .15s; }
 .whatsapp-flutuante:hover { transform: scale(1.08); }
 .whatsapp-flutuante svg { width: 32px; height: 32px; }
+.wa-menu { position: fixed; right: 20px; bottom: 92px; z-index: 51; width: min(300px, calc(100vw - 40px)); padding: 16px; background: #fff; border-radius: 12px; box-shadow: 0 14px 40px rgba(0,0,0,.25); animation: wa-abrir .18s ease-out; }
+.wa-menu[hidden] { display: none; }
+.wa-menu::after { content: ""; position: absolute; right: 22px; bottom: -7px; width: 14px; height: 14px; background: #fff; transform: rotate(45deg); }
+.wa-menu-titulo { margin: 0 0 10px; font-size: 14px; font-weight: 700; color: #1a1a1a; }
+.wa-menu a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: #1a1a1a; text-decoration: none; transition: background .15s; }
+.wa-menu a + a { margin-top: 6px; }
+.wa-menu a:hover, .wa-menu a:focus-visible { background: #EAF8EF; }
+.wa-menu a svg { width: 34px; height: 34px; flex: none; padding: 7px; border-radius: 50%; background: #25D366; color: #fff; }
+.wa-menu span { display: grid; }
+.wa-menu strong { font-size: 16px; }
+.wa-menu small { font-size: 13px; color: #666; }
+@keyframes wa-abrir { from { opacity: 0; transform: translateY(8px); } }
 
 /* Vitrine de trabalhos */
 .vitrine { position: relative; background: radial-gradient(1200px 520px at 15% 0%, rgba(243,186,107,.10), transparent 60%), linear-gradient(180deg, #101011, #18181a); color: #fff; padding: 110px 0 90px; overflow: hidden; }

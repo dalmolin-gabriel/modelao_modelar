@@ -101,6 +101,20 @@ test('links do WhatsApp apontam para o número certo, com mensagem codificada', 
   await page.close();
 });
 
+test('ícone flutuante do WhatsApp abre a escolha entre os dois números', async () => {
+  const { page } = await open(390, 800);
+  const menu = page.locator('#wa-menu');
+  assert.equal(await menu.isVisible(), false);
+  await page.click('a.whatsapp-flutuante');
+  assert.equal(await menu.isVisible(), true);
+  const hrefs = await menu.locator('a').evaluateAll((as) => as.map((a) => a.href));
+  assert.equal(hrefs.length, 2);
+  assert.ok(hrefs[0].startsWith(WA) && hrefs[1].startsWith(WA_ESCRITORIO));
+  await page.keyboard.press('Escape');
+  assert.equal(await menu.isVisible(), false);
+  await page.close();
+});
+
 test('galeria mostra os 20 trabalhos com legenda', async () => {
   const { page } = await open(1366, 800);
   assert.equal(await page.locator('.galeria figure:not([aria-hidden])').count(), 20);

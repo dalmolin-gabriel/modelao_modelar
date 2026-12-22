@@ -38,6 +38,24 @@
     dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
   }
 
+  // Ícone flutuante do WhatsApp: abre a escolha entre os dois números.
+  function initWhatsapp() {
+    var botao = document.querySelector('.whatsapp-flutuante');
+    var menu = document.getElementById('wa-menu');
+    if (!botao || !menu) return;
+    function fechar() { menu.hidden = true; botao.setAttribute('aria-expanded', 'false'); }
+    botao.addEventListener('click', function (e) {
+      e.preventDefault();
+      var abrir = menu.hidden;
+      menu.hidden = !abrir;
+      botao.setAttribute('aria-expanded', String(abrir));
+      if (abrir) menu.querySelector('a').focus();
+    });
+    document.addEventListener('click', function (e) { if (!menu.hidden && !e.target.closest('.wa-flutuante')) fechar(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { fechar(); botao.focus(); } });
+  }
+
   initCarrossel();
   initLightbox();
+  initWhatsapp();
 })();
