@@ -232,3 +232,10 @@ test('"Quem somos" não mostra tempo de experiência', async () => {
   assert.ok(!/\b10\b|anos de experiência/.test(await page.textContent('#quem-somos')));
   await page.close();
 });
+
+test('site pede ao navegador para não escurecer as cores no modo escuro do celular', async () => {
+  const { page } = await open(390, 800);
+  assert.equal(await page.getAttribute('meta[name="color-scheme"]', 'content'), 'only light');
+  assert.match(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), /only/);
+  await page.close();
+});

@@ -1,6 +1,7 @@
 /* Modelação Modelar — estilos
    Base neutra: grafite #161616 e off-white #FAFAF8; dourado #F3BA6B só como destaque. */
 :root {
+  color-scheme: only light;
   --grafite: #161616;
   --grafite-2: #1E1E1E;
   --linha-escura: rgba(255,255,255,.10);
