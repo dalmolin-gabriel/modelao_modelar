@@ -100,11 +100,11 @@ test('links do WhatsApp apontam para o número certo, com mensagem codificada', 
   await page.close();
 });
 
-test('galeria mostra os 10 trabalhos com legenda', async () => {
+test('galeria mostra os 16 trabalhos com legenda', async () => {
   const { page } = await open(1366, 800);
-  assert.equal(await page.locator('.galeria figure').count(), 10);
+  assert.equal(await page.locator('.galeria figure').count(), 16);
   const legendas = await page.$$eval('.galeria figcaption', (f) => f.map((x) => x.textContent.trim()));
-  assert.equal(legendas.length, 10);
+  assert.equal(legendas.length, 16);
   for (const l of legendas) assert.ok(l.length > 5, 'legenda vazia');
   await page.close();
 });
@@ -122,7 +122,7 @@ test('carrossel roda sozinho e as setas mudam a foto', async () => {
   await page.click('.car-prox');
   await page.waitForTimeout(900);
   assert.ok((await pos()) > depois, 'seta próxima não avançou');
-  assert.equal(await page.locator('.car-pontos button').count(), 10);
+  assert.equal(await page.locator('.car-pontos button').count(), 16);
   assert.equal(await page.locator('.car-pontos button.ativo').count(), 1);
   await page.close();
 });
