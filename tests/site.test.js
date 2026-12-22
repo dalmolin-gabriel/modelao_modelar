@@ -100,11 +100,11 @@ test('links do WhatsApp apontam para o número certo, com mensagem codificada', 
   await page.close();
 });
 
-test('galeria mostra os 4 trabalhos com legenda', async () => {
+test('galeria mostra os 10 trabalhos com legenda', async () => {
   const { page } = await open(1366, 800);
-  assert.equal(await page.locator('.galeria figure').count(), 4);
+  assert.equal(await page.locator('.galeria figure').count(), 10);
   const legendas = await page.$$eval('.galeria figcaption', (f) => f.map((x) => x.textContent.trim()));
-  assert.equal(legendas.length, 4);
+  assert.equal(legendas.length, 10);
   for (const l of legendas) assert.ok(l.length > 5, 'legenda vazia');
   await page.close();
 });
@@ -114,7 +114,7 @@ test('clicar numa foto abre ampliada e Esc fecha', async () => {
   await page.click('.galeria button >> nth=0');
   await page.waitForSelector('dialog.ampliada[open]');
   const src = await page.getAttribute('dialog.ampliada img', 'src');
-  assert.ok(src && src.includes('peca-'), src);
+  assert.ok(src && src.includes('trabalho-'), src);
   await page.keyboard.press('Escape');
   await page.waitForSelector('dialog.ampliada:not([open])', { state: 'attached' });
   await page.close();
