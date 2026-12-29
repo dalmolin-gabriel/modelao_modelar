@@ -101,15 +101,16 @@ test('links do WhatsApp apontam para o número certo, com mensagem codificada', 
   await page.close();
 });
 
-test('ícone flutuante do WhatsApp abre a escolha entre os dois números', async () => {
+test('ícone flutuante do WhatsApp abre o número do escritório', async () => {
   const { page } = await open(390, 800);
   const menu = page.locator('#wa-menu');
   assert.equal(await menu.isVisible(), false);
   await page.click('a.whatsapp-flutuante');
   assert.equal(await menu.isVisible(), true);
   const hrefs = await menu.locator('a').evaluateAll((as) => as.map((a) => a.href));
-  assert.equal(hrefs.length, 2);
-  assert.ok(hrefs[0].startsWith(WA) && hrefs[1].startsWith(WA_ESCRITORIO));
+  assert.equal(hrefs.length, 1);
+  assert.ok(hrefs[0].startsWith(WA_ESCRITORIO));
+  assert.match(await menu.innerText(), /Escritório \/ Orçamento/);
   await page.keyboard.press('Escape');
   assert.equal(await menu.isVisible(), false);
   await page.close();
