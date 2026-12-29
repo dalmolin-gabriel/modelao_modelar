@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var SEGUNDOS_POR_FOTO = 4; // velocidade do carrossel
+  var SEGUNDOS_POR_FOTO = 5; // velocidade do carrossel
 
   // Carrossel que passa sozinho, sem parar: duplica as fotos para a volta ser contínua.
   function initCarrossel() {
